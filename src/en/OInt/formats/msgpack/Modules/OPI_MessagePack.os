@@ -385,6 +385,10 @@ Function ReadSignedInteger32FromBuffer(Val Buffer, Val Position)
 
     Value = Buffer.ReadInt32(Position);
 
+    If Value >= 2147483648 Then
+        Value = Value - 4294967296;
+    EndIf;
+
     Return ReadingResult(Value, Position + 4);
 
 EndFunction
@@ -392,6 +396,10 @@ EndFunction
 Function ReadSignedInteger64FromBuffer(Val Buffer, Val Position)
 
     Value = Buffer.ReadInt64(Position);
+
+    If Value >= 9223372036854775808 Then
+        Value = Value - 18446744073709551616;
+    EndIf;
 
     Return ReadingResult(Value, Position + 8);
 
