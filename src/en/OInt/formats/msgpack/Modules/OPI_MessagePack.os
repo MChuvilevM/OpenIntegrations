@@ -96,7 +96,9 @@ Function DeserializeData(Val Data) Export
 
     OPI_TypeConversion.GetBinaryData(Data, True);
 
-    Buffer  = GetBinaryDataBufferFromBinaryData(Data);
+    SourceBuffer = GetBinaryDataBufferFromBinaryData(Data);
+    Buffer       = New BinaryDataBuffer(Data.Size(), ByteOrder.BigEndian);
+    Buffer.Write(0, SourceBuffer);
     Reading = ReadValue(Buffer, 0);
 
     Return Reading.Value;
@@ -370,6 +372,10 @@ EndFunction
 Function ReadSignedInteger16FromBuffer(Val Buffer, Val Position)
 
     Value = Buffer.ReadInt16(Position);
+
+    If Value >= 32768 Then
+        Value = Value - 65536;
+    EndIf;
 
     Return ReadingResult(Value, Position + 2);
 
@@ -891,21 +897,21 @@ Procedure RecordNegativeIntegerInContext(Val Number, Context)
 
         EnsureContextCapacity(Context, 3);
         Context.Buffer.Set(Context.Position, _int16());
-        Context.Buffer.WriteInt16(Context.Position + 1, Number);
+        Context.Buffer.WriteInt16(Context.Position + 1, Number + 65536);
         Context.Position = Context.Position + 3;
 
     ElsIf Number >= -2147483648 Then
 
         EnsureContextCapacity(Context, 5);
         Context.Buffer.Set(Context.Position, _int32());
-        Context.Buffer.WriteInt32(Context.Position + 1, Number);
+        Context.Buffer.WriteInt32(Context.Position + 1, Number + 4294967296);
         Context.Position = Context.Position + 5;
 
     Else
 
         EnsureContextCapacity(Context, 9);
         Context.Buffer.Set(Context.Position, _int64());
-        Context.Buffer.WriteInt64(Context.Position + 1, Number);
+        Context.Buffer.WriteInt64(Context.Position + 1, Number + 18446744073709551616);
         Context.Position = Context.Position + 9;
 
     EndIf;

@@ -16676,6 +16676,31 @@ Function Check_MessagePack_SerializeData(Val Result, Val Option, Restored = Unde
 
         ExpectsThatMessagePackHex(Hex, "d0df", "a32d3333");
 
+    ElsIf Option = "Int16" Then
+
+        ExpectsThatMessagePackHex(Hex, "d1ff7f", "a42d313239");
+        ExpectsThat(Restored).Равно(InitialValue);
+
+    ElsIf Option = "Int16Min" Then
+
+        ExpectsThatMessagePackHex(Hex, "d18000", "a62d3332373638");
+        ExpectsThat(Restored).Равно(InitialValue);
+
+    ElsIf Option = "Int32" Then
+
+        ExpectsThatMessagePackHex(Hex, "d2ffff7fff", "a62d3332373639");
+        ExpectsThat(Restored).Равно(InitialValue);
+
+    ElsIf Option = "Int32Min" Then
+
+        ExpectsThatMessagePackHex(Hex, "d280000000", "ab2d32313437343833363438");
+        ExpectsThat(Restored).Равно(InitialValue);
+
+    ElsIf Option = "Int64" Then
+
+        ExpectsThatMessagePackHex(Hex, "d3ffffffff7fffffff", "ab2d32313437343833363439");
+        ExpectsThat(Restored).Равно(InitialValue);
+
     ElsIf Option = "Float" Then
 
         CheckNumberMessagePack(Restored, InitialValue);
